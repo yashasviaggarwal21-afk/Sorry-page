@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>I’m Sorry ❤️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#ffd6e8, #ffffff);
+      text-align: center;
+      padding: 40px;
+      overflow: hidden;
+    }
+    .box {
+      display: none;
+      font-size: 20px;
+      line-height: 1.6;
+    }
+    .box.active {
+      display: block;
+    }
+    button {
+      margin-top: 30px;
+      padding: 12px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      background-color: #ff6f91;
+      color: white;
+      cursor: pointer;
+    }
+    #noBtn {
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+<!-- STEP 1 -->
+<div class="box active">
+  <p>
+    Hey…<br>
+    This isn’t easy to say,<br>
+    but I owe you honesty 😔
+  </p>
+  <button onclick="next(1)">Please read</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="box">
+  <p>
+    I’m sorry —<br>
+    not just for hurting you,<br>
+    but for hurting you <b>again</b>.<br><br>
+    You trusted me to not repeat it…<br>
+    and I failed at that.
+  </p>
+  <button onclick="next(2)">There’s more…</button>
+</div>
+
+<!-- STEP 3 (REPLACED WITH EARLIER STEP 4) -->
+<div class="box">
+  <p>
+    I can’t promise perfection…<br>
+    but I <b>can</b> promise effort.<br><br>
+    Learning from my mistakes.<br>
+    Changing my actions.<br><br>
+    And choosing you —<br>
+    again and again 🤍
+  </p>
+  <button onclick="next(3)">One last thing ❤️</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="box">
+  <p>
+    I’m not saying “sorry”<br>
+    just to fix things today.<br><br>
+    I’m saying it because I see my pattern now —<br>
+    and I want to change it.<br><br>
+    You deserve better than empty promises.
+  </p>
+
+  <button onclick="forgiven()">I forgive you 🫂</button>
+  <button id="noBtn" onmouseover="move()">I’m still hurt 😔</button>
+</div>
+
+<script>
+  const boxes = document.querySelectorAll('.box');
+
+  function next(i) {
+    boxes.forEach(box => box.classList.remove('active'));
+    boxes[i].classList.add('active');
+  }
+
+  function move() {
+    const btn = document.getElementById('noBtn');
+    btn.style.top = Math.random() * 400 + 'px';
+    btn.style.left = Math.random() * 250 + 'px';
+  }
+
+  function forgiven() {
+    document.body.innerHTML = `
+      <h2>Thank you 🤍</h2>
+      <p>
+        Thank you for giving me<br>
+        another chance I didn’t deserve.<br><br>
+        I won’t prove myself with words —<br>
+        only with actions.<br><br>
+        Whenever you’re ready,<br>
+        I’m here.
+      </p>
+    `;
+  }
+</script>
+
+</body>
+</html>
